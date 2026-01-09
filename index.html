@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You 💖</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+            z-index: 2;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+            width: 100%;
+            animation: fadeIn 2s ease-out;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            background: linear-gradient(to right, #ff7eb3, #ff758c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 15px rgba(255, 118, 140, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: #b8c1ec;
+            margin-bottom: 3rem;
+        }
+        
+        .heart-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            margin: 2rem 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .main-heart {
+            font-size: 8rem;
+            color: #ff758c;
+            animation: heartbeat 1.5s infinite ease-in-out;
+            cursor: pointer;
+            text-shadow: 0 0 30px rgba(255, 118, 140, 0.7);
+            transition: transform 0.3s;
+            z-index: 3;
+        }
+        
+        .main-heart:hover {
+            transform: scale(1.1);
+        }
+        
+        .message-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 800px;
+            margin: 2rem auto;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: slideUp 2s ease-out;
+        }
+        
+        .message-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #e6f1ff;
+            text-align: center;
+            font-weight: 300;
+        }
+        
+        .highlight {
+            color: #ffb3c6;
+            font-weight: 600;
+        }
+        
+        .interactive-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 2rem 0;
+            width: 100%;
+        }
+        
+        .prompt {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #b8c1ec;
+            text-align: center;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .yes-btn {
+            background: linear-gradient(to right, #ff7eb3, #ff758c);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 118, 140, 0.4);
+        }
+        
+        .no-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: #b8c1ec;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+        }
+        
+        .yes-btn:hover {
+            box-shadow: 0 10px 20px rgba(255, 118, 140, 0.6);
+        }
+        
+        .no-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .response-message {
+            font-size: 1.8rem;
+            font-family: 'Dancing Script', cursive;
+            color: #ffb3c6;
+            height: 60px;
+            text-align: center;
+            margin-top: 1rem;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+        
+        .show-response {
+            opacity: 1;
+        }
+        
+        .floating-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            font-size: 1.5rem;
+            color: rgba(255, 118, 140, 0.7);
+            opacity: 0;
+            animation: floatUp 5s linear infinite;
+        }
+        
+        footer {
+            margin-top: 3rem;
+            text-align: center;
+            color: #6c757d;
+            font-size: 0.9rem;
+            padding: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+        }
+        
+        /* Animations */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.1); }
+            10% { transform: scale(1); }
+            15% { transform: scale(1.1); }
+            20% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes floatUp {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(0deg);
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .main-heart {
+                font-size: 6rem;
+            }
+            
+            .message-text {
+                font-size: 1.1rem;
+            }
+            
+            .buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .btn {
+                width: 200px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="floatingHearts"></div>
+    
+    <div class="container">
+        <header>
+            <h1>For You, With All My Heart</h1>
+            <p class="subtitle">A special message just for someone incredible</p>
+        </header>
+        
+        <div class="heart-container">
+            <div class="main-heart" id="mainHeart">
+                <i class="fas fa-heart"></i>
+            </div>
+        </div>
+        
+        <div class="message-box">
+            <p class="message-text">
+                Sometimes, words aren't enough to express what the heart feels. 
+                From the moment we met, you've brought a special kind of 
+                <span class="highlight">light</span> into my life. Your smile is my favorite sight, 
+                your laughter my favorite sound, and your presence my greatest comfort.
+                <br><br>
+                I admire your <span class="highlight">kindness</span>, your strength, and the beautiful 
+                person you are. Every moment with you feels like a page from a story 
+                I never want to end. 
+                <br><br>
+                So here's my simple, heartfelt truth: <span class="highlight">I like you</span>. 
+                More than words can say, more than gestures can show. 
+                I like you for who you are and for how you make me feel—seen, 
+                appreciated, and wonderfully alive.
+            </p>
+        </div>
+        
+        <div class="interactive-section">
+            <p class="prompt">Would you like to go out with me sometime?</p>
+            
+            <div class="buttons">
+                <button class="btn yes-btn" id="yesBtn">
+                    <i class="fas fa-heart"></i> Yes, absolutely!
+                </button>
+                <button class="btn no-btn" id="noBtn">
+                    <i class="fas fa-question-circle"></i> Maybe?
+                </button>
+            </div>
+            
+            <div class="response-message" id="responseMessage"></div>
+        </div>
+        
+        <footer>
+            <p>Made with <i class="fas fa-heart" style="color:#ff758c;"></i> for someone special • This page will remain in my heart forever</p>
+        </footer>
+    </div>
+
+    <script>
+        // Create floating hearts
+        const floatingHeartsContainer = document.getElementById('floatingHearts');
+        const heartIcons = ['❤️', '💖', '💗', '💓', '💞', '💕', '💘'];
+        
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            
+            // Random heart icon
+            const randomIcon = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+            heart.textContent = randomIcon;
+            
+            // Random position
+            const startPositionX = Math.random() * 100;
+            heart.style.left = `${startPositionX}vw`;
+            
+            // Random size
+            const size = Math.random() * 1.5 + 0.8;
+            heart.style.fontSize = `${size}rem`;
+            
+            // Random animation duration
+            const duration = Math.random() * 4 + 4;
+            heart.style.animationDuration = `${duration}s`;
+            
+            // Random delay
+            const delay = Math.random() * 5;
+            heart.style.animationDelay = `${delay}s`;
+            
+            floatingHeartsContainer.appendChild(heart);
+            
+            // Remove heart after animation completes
+            setTimeout(() => {
+                heart.remove();
+            }, (duration + delay) * 1000);
+        }
+        
+        // Create hearts periodically
+        setInterval(createFloatingHeart, 300);
+        
+        // Main heart interaction
+        const mainHeart = document.getElementById('mainHeart');
+        const originalHeartbeat = mainHeart.style.animation;
+        
+        mainHeart.addEventListener('click', function() {
+            // Pause the heartbeat animation briefly for effect
+            mainHeart.style.animation = 'none';
+            
+            // Change color and size
+            mainHeart.style.color = '#ffb3c6';
+            mainHeart.style.textShadow = '0 0 40px rgba(255, 179, 198, 0.9)';
+            mainHeart.style.transform = 'scale(1.3)';
+            
+            // Create burst effect
+            for(let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    createFloatingHeart();
+                }, i * 50);
+            }
+            
+            // Return to normal after a moment
+            setTimeout(() => {
+                mainHeart.style.animation = originalHeartbeat;
+                mainHeart.style.color = '#ff758c';
+                mainHeart.style.textShadow = '0 0 30px rgba(255, 118, 140, 0.7)';
+                mainHeart.style.transform = 'scale(1)';
+            }, 1000);
+        });
+        
+        // Button interactions
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const responseMessage = document.getElementById('responseMessage');
+        
+        yesBtn.addEventListener('click', function() {
+            responseMessage.textContent = "You've made me the happiest person! 💖";
+            responseMessage.classList.add('show-response');
+            
+            // Create a heart explosion
+            for(let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    createFloatingHeart();
+                }, i * 30);
+            }
+            
+            // Animate the yes button
+            yesBtn.style.animation = 'pulse 0.5s 3';
+            
+            // Change message after a moment
+            setTimeout(() => {
+                responseMessage.textContent = "I can't wait to see you! 🌹";
+            }, 3000);
+        });
+        
+        noBtn.addEventListener('click', function() {
+            // Move the no button away when hovered
+            const maxX = window.innerWidth - noBtn.offsetWidth;
+            const maxY = window.innerHeight - noBtn.offsetHeight;
+            
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+            
+            // Change text after a few tries
+            const messages = [
+                "Are you sure?",
+                "Maybe reconsider?",
+                "Give it a chance?",
+                "Pretty please?",
+                "You're breaking my heart 💔",
+                "Last chance to say yes!"
+            ];
+            
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            noBtn.innerHTML = `<i class="fas fa-question-circle"></i> ${randomMessage}`;
+            
+            // Show response message
+            responseMessage.textContent = "I'll keep hoping... 💘";
+            responseMessage.classList.add('show-response');
+        });
+        
+        // Initial floating hearts
+        for(let i = 0; i < 15; i++) {
+            setTimeout(() => {
+                createFloatingHeart();
+            }, i * 200);
+        }
+        
+        // Add a subtle background pulse animation
+        document.body.style.animation = 'pulse 10s infinite alternate';
+    </script>
+</body>
+</html>
